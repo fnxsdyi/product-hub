@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAKI.llc — AI 生产力工具集</title>
+<meta name="description" content="为独立工作者、自由职业者和小团队打造的 AI 工具矩阵。15+ 专业工具，覆盖获客、创作、求职、开发全场景。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0a0a0f;
+  color: #e4e4e7;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Grid Background ===== */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 70%);
+}
+.bg-glow-1 {
+  position: fixed; top: -30%; left: -20%; width: 800px; height: 800px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(80px);
+}
+.bg-glow-2 {
+  position: fixed; bottom: -20%; right: -15%; width: 600px; height: 600px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.05) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(80px);
+}
+
+/* ===== Container ===== */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+/* ===== Nav ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 24px;
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(10, 10, 15, 0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.3s ease;
+}
+.nav.scrolled { background: rgba(10, 10, 15, 0.9); border-bottom-color: rgba(255,255,255,0.06); }
+.nav-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+.nav-logo span { color: #6366f1; }
+.nav-links { display: flex; gap: 8px; }
+.nav-links a {
+  text-decoration: none; color: #a1a1aa; font-size: 14px; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; transition: all 0.2s;
+}
+.nav-links a:hover { color: #e4e4e7; background: rgba(255,255,255,0.05); }
+.btn-nav {
+  text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 8px 20px; border-radius: 8px;
+  background: #6366f1; color: #fff;
+  transition: all 0.2s;
+}
+.btn-nav:hover { background: #4f46e5; transform: translateY(-1px); }
+
+/* ===== Hero ===== */
+.hero { padding: 180px 0 100px; text-align: center; position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px;
+  background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);
+  font-size: 13px; font-weight: 500; color: #a5b4fc;
+  margin-bottom: 32px;
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 {
+  font-size: clamp(40px, 8vw, 72px); font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em; margin-bottom: 24px;
+  background: linear-gradient(135deg, #fafafa 0%, #a5b4fc 40%, #818cf8 70%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: 18px; color: #71717a; max-width: 540px; margin: 0 auto 40px; line-height: 1.7;
+}
+.hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 12px;
+  background: #6366f1; color: #fff;
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.25);
+}
+.btn-primary:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 0 60px rgba(99, 102, 241, 0.35); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 12px;
+  background: rgba(255,255,255,0.04); color: #d4d4d8;
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 15px; font-weight: 500; text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+
+/* ===== Stats ===== */
+.stats {
+  display: flex; justify-content: center; gap: 48px; padding: 0 0 80px;
+  position: relative; z-index: 1;
+}
+.stat-item { text-align: center; }
+.stat-num { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
+.stat-num.accent { color: #818cf8; }
+.stat-num.green { color: #22c55e; }
+.stat-num.amber { color: #f59e0b; }
+.stat-label { font-size: 13px; color: #71717a; margin-top: 4px; font-weight: 500; }
+.stat-divider { width: 1px; background: rgba(255,255,255,0.06); }
+
+/* ===== Section Headers ===== */
+.section { padding: 80px 0; position: relative; z-index: 1; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-tag {
+  display: inline-block; padding: 4px 14px; border-radius: 100px;
+  background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.15);
+  font-size: 12px; font-weight: 600; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.section-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+.section-desc { font-size: 16px; color: #71717a; max-width: 480px; margin: 0 auto; }
+
+/* ===== Suite Banner ===== */
+.suite-banner {
+  display: flex; align-items: center; gap: 24px;
+  padding: 20px 28px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(99,102,241,0.02) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  margin-bottom: 32px; flex-wrap: wrap;
+}
+.suite-badge {
+  padding: 6px 14px; border-radius: 100px;
+  background: rgba(99,102,241,0.15); color: #a5b4fc;
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.suite-info { flex: 1; min-width: 200px; }
+.suite-info h4 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.suite-info p { font-size: 14px; color: #71717a; }
+.suite-price { text-align: right; }
+.suite-price .price { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 600; color: #6366f1; }
+.suite-price .price-sub { font-size: 12px; color: #71717a; }
+
+/* ===== Tool Cards ===== */
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.tool-card {
+  display: flex; gap: 16px;
+  padding: 20px; border-radius: 14px;
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(255,255,255,0.04);
+  text-decoration: none; color: inherit;
+  transition: all 0.25s;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.tool-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.tool-card:hover::before { opacity: 1; }
+.tool-card:hover { border-color: rgba(99, 102, 241, 0.2); transform: translateY(-2px); }
+.tool-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  background: rgba(99,102,241,0.1);
+}
+.tool-icon.green { background: rgba(34,197,94,0.1); }
+.tool-icon.amber { background: rgba(245,158,11,0.1); }
+.tool-icon.rose { background: rgba(244,63,94,0.1); }
+.tool-icon.teal { background: rgba(20,184,166,0.1); }
+.tool-body { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.tool-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.tool-name { font-size: 15px; font-weight: 600; }
+.tool-badge {
+  padding: 1px 8px; border-radius: 100px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+}
+.badge-live { background: rgba(34,197,94,0.12); color: #4ade80; }
+.badge-new { background: rgba(99,102,241,0.12); color: #a5b4fc; }
+.badge-free { background: rgba(245,158,11,0.12); color: #fbbf24; }
+.tool-desc { font-size: 13px; color: #71717a; line-height: 1.5; margin-bottom: 6px; }
+.tool-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.03); font-size: 11px; color: #71717a; }
+
+/* ===== Section divider ===== */
+.section-divider {
+  width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  position: relative; z-index: 1;
+}
+
+/* ===== Skills Cards ===== */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.skill-card {
+  display: flex; gap: 14px; padding: 18px; border-radius: 12px;
+  background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04);
+  text-decoration: none; color: inherit; transition: all 0.2s; align-items: flex-start;
+}
+.skill-card:hover { border-color: rgba(99,102,241,0.2); background: rgba(255,255,255,0.03); }
+.skill-code {
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6366f1;
+  padding: 4px 10px; border-radius: 6px; background: rgba(99,102,241,0.08);
+  margin-top: 4px; white-space: nowrap;
+}
+
+/* ===== CTA ===== */
+.cta-section { padding: 100px 0 120px; text-align: center; position: relative; z-index: 1; }
+.cta-section h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
+.cta-section p { color: #71717a; font-size: 16px; margin-bottom: 32px; }
+
+/* ===== Footer ===== */
+.footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.04); position: relative; z-index: 1; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-left { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.footer-left span { color: #6366f1; }
+.footer-right { font-size: 13px; color: #52525b; }
+.footer-right a { color: #71717a; text-decoration: none; margin-left: 16px; }
+.footer-right a:hover { color: #a1a1aa; }
+
+/* ===== Floating particles ===== */
+.particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: rgba(99, 102, 241, 0.15);
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hero { padding: 140px 0 60px; }
+  .hero h1 { font-size: 36px; }
+  .stats { gap: 24px; flex-wrap: wrap; }
+  .stat-divider { display: none; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .nav-links { display: none; }
+  .suite-banner { text-align: center; }
+  .suite-price { text-align: center; width: 100%; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .hero-buttons { flex-direction: column; }
+  .btn-primary, .btn-secondary { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+<div class="particles" id="particles"></div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">⚡&nbsp;KAKI<span>.llc</span></div>
+  <div class="nav-links">
+    <a href="#suite">KAKI Suite</a>
+    <a href="#tools">独立工具</a>
+    <a href="#skills">技能市场</a>
+  </div>
+  <a href="#cta" class="btn-nav">开始使用 →</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> 15+ AI 工具已上线</div>
+    <h1>让 AI 成为你的<br>超级生产力引擎</h1>
+    <p class="hero-subtitle">9 合 1 KAKI Suite + 6 款独立工具，覆盖获客、创作、求职、开发全场景。为独立工作者而生。</p>
+    <div class="hero-buttons">
+      <a href="#suite" class="btn-primary">探索 KAKI Suite →</a>
+      <a href="#tools" class="btn-secondary">查看全部工具</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num accent">15+</div>
+    <div class="stat-label">AI 工具</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num green">9</div>
+    <div class="stat-label">KAKI 套件</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num amber">6</div>
+    <div class="stat-label">独立工具</div>
+  </div>
+</div>
+
+<!-- KAKI Suite -->
+<section class="section" id="suite">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">KAKI Suite</div>
+      <h2 class="section-title">九合一 AI 工具套件</h2>
+      <p class="section-desc">覆盖获客、创作、求职全流程，一个账号畅用所有</p>
+    </div>
+
+    <div class="suite-banner">
+      <div class="suite-badge">🎯 KAKI Suite</div>
+      <div class="suite-info">
+        <h4>9 合 1 AI 工具套件</h4>
+        <p>获客 · 创作 · 求职 — 全流程覆盖</p>
+      </div>
+      <div class="suite-price">
+        <div class="price">$49</div>
+        <div class="price-sub">终身 / $9/月</div>
+      </div>
+    </div>
+
+    <div class="tool-grid">
+      <a href="https://kaki.llc/coldmail" class="tool-card" target="_blank">
+        <div class="tool-icon">📧</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">ColdMail</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">AI 冷邮件生成器，批量生成个性化开发信</div>
+          <span class="tool-tag">客户获取</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/write" class="tool-card" target="_blank">
+        <div class="tool-icon green">✍️</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Write</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">AI 写作润色工具，优化语气、修正语法</div>
+          <span class="tool-tag">内容创作</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/campaign" class="tool-card" target="_blank">
+        <div class="tool-icon amber">📢</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Campaign</span><span class="tool-badge badge-new">NEW</span></div>
+          <div class="tool-desc">AI 营销活动生成器，规划多渠道营销</div>
+          <span class="tool-tag">客户获取</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/repurpose" class="tool-card" target="_blank">
+        <div class="tool-icon">🔄</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Repurpose</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">一键内容分发，多平台适配</div>
+          <span class="tool-tag">内容创作</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/resume" class="tool-card" target="_blank">
+        <div class="tool-icon green">📄</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Resume</span><span class="tool-badge badge-new">NEW</span></div>
+          <div class="tool-desc">AI 简历生成器，ATS 优化</div>
+          <span class="tool-tag">求职</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/cover-letter" class="tool-card" target="_blank">
+        <div class="tool-icon rose">💌</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">CoverLetter</span><span class="tool-badge badge-new">NEW</span></div>
+          <div class="tool-desc">AI 求职信生成器，针对职位定制</div>
+          <span class="tool-tag">求职</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/pitch" class="tool-card" target="_blank">
+        <div class="tool-icon amber">🎯</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Pitch</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">AI 提案生成器，创建有说服力的 Pitch</div>
+          <span class="tool-tag">商务</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/shield" class="tool-card" target="_blank">
+        <div class="tool-icon teal">🛡️</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Shield</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">合同解读工具，通俗易懂的条款解读</div>
+          <span class="tool-tag">法律</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/snapcopy" class="tool-card" target="_blank">
+        <div class="tool-icon">✨</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">SnapCopy</span><span class="tool-badge badge-free">FREE</span></div>
+          <div class="tool-desc">AI 社交文案生成器，免费无限制</div>
+          <span class="tool-tag">内容创作</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- 独立工具 -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">独立工具</div>
+      <h2 class="section-title">专注单一场景</h2>
+      <p class="section-desc">每个工具打磨一个场景，做到极致</p>
+    </div>
+
+    <div class="tool-grid">
+      <a href="https://hooki.io" class="tool-card" target="_blank">
+        <div class="tool-icon teal">🪝</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Hooki</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">Webhook 调试工具，实时 SSE 流式调试</div>
+          <span class="tool-tag">开发者工具</span>
+        </div>
+      </a>
+      <a href="https://chartflow.kaki.llc" class="tool-card" target="_blank">
+        <div class="tool-icon">📊</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">ChartFlow</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">Notion 数据秒变图表</div>
+          <span class="tool-tag">数据可视化</span>
+        </div>
+      </a>
+      <a href="https://flowingpulse.com" class="tool-card" target="_blank">
+        <div class="tool-icon amber">💹</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">FlowPulse</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">独立创业者现金流仪表盘</div>
+          <span class="tool-tag">财务管理</span>
+        </div>
+      </a>
+      <a href="https://taxflow.kaki.llc" class="tool-card" target="_blank">
+        <div class="tool-icon green">🧾</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">TaxFlow</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">跨境发票 &amp; 税务助手</div>
+          <span class="tool-tag">跨境财务</span>
+        </div>
+      </a>
+      <a href="https://dash.kaki.llc" class="tool-card" target="_blank">
+        <div class="tool-icon">⚙️</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Dash KAKI</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">统一控制台，管理订阅和用量</div>
+          <span class="tool-tag">管理面板</span>
+        </div>
+      </a>
+      <a href="https://kaki.llc/content-agent" class="tool-card" target="_blank">
+        <div class="tool-icon rose">🤖</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Content Agent</span><span class="tool-badge badge-free">FREE</span></div>
+          <div class="tool-desc">多 Agent 协作的内容创作助手</div>
+          <span class="tool-tag">AI 创作</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ClawHub Skills -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">ClawHub 技能</div>
+      <h2 class="section-title">AI Agent 技能市场</h2>
+      <p class="section-desc">一行命令安装，即装即用</p>
+    </div>
+
+    <div class="skill-grid">
+      <a href="https://clawhub.ai/skills/taste" class="skill-card" target="_blank">
+        <div class="tool-icon rose">🎨</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Taste</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">AI 品味分析技能，理解用户偏好</div>
+          <div class="skill-code">skills install taste</div>
+        </div>
+      </a>
+      <a href="https://clawhub.ai/skills/openclaw-figma" class="skill-card" target="_blank">
+        <div class="tool-icon">🎨</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Figma</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">Figma 设计稿集成技能</div>
+          <div class="skill-code">skills install openclaw-figma</div>
+        </div>
+      </a>
+      <a href="https://clawhub.ai/skills/web-deploy" class="skill-card" target="_blank">
+        <div class="tool-icon teal">🚀</div>
+        <div class="tool-body">
+          <div class="tool-header"><span class="tool-name">Web Deploy</span><span class="tool-badge badge-live">LIVE</span></div>
+          <div class="tool-desc">一键网页部署技能</div>
+          <div class="skill-code">skills install web-deploy</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <h2>准备好提升效率了吗？</h2>
+    <p>所有工具都为独立工作者设计。从获客到创作，从求职到开发。</p>
+    <a href="https://dash.kaki.llc" class="btn-primary" target="_blank">开始使用 →</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">⚡&nbsp;KAKI<span>.llc</span></div>
+      <div class="footer-right">© 2026 KAKI.llc · <a href="https://kaki.llc">kaki.llc</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Floating particles
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 4 + 2;
+  p.style.width = size + 'px';
+  p.style.height = size + 'px';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.opacity = Math.random() * 0.5 + 0.1;
+  particlesEl.appendChild(p);
+}
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.tool-card, .skill-card, .section-header').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'all 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
