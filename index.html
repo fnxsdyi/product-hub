@@ -326,6 +326,20 @@ footer a:hover { color: var(--ink); }
 .skill-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .skill-links a, .skill-src { font-size: 12px; font-weight: 500; color: var(--ink-subtle); text-decoration: none; border: 1px solid var(--hairline); padding: 3px 10px; border-radius: 9999px; transition: 0.18s; }
 .skill-links a:hover { color: var(--ink); border-color: var(--hairline-strong); background: var(--surface-1); }
+/* DESIGN.md library (awesome-design-md) */
+.design-hero { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 30px; background: linear-gradient(135deg, rgba(59,130,246,.10), rgba(16,185,129,.08)); border: 1px solid var(--hairline-strong); border-radius: 16px; text-decoration: none; color: var(--ink); transition: border-color .25s ease, transform .25s ease; }
+.design-hero:hover { border-color: var(--brand); transform: translateY(-2px); }
+.design-hero h3 { font-size: 22px; margin: 6px 0 8px; letter-spacing: -.4px; }
+.design-hero p { color: var(--ink-muted); font-size: 14px; max-width: 580px; line-height: 1.5; }
+.design-hero .stars { flex: none; font-size: 17px; font-weight: 700; color: #f5c518; background: rgba(245,197,24,.12); padding: 9px 15px; border-radius: 999px; white-space: nowrap; }
+.design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 22px; }
+.design-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.design-card:hover { border-color: var(--brand); transform: translateY(-3px); box-shadow: 0 12px 30px -16px rgba(0,0,0,.6); }
+.design-card .name { font-weight: 600; font-size: 15px; }
+.design-card .tag { font-size: 11px; color: var(--ink-subtle); display: inline-flex; align-items: center; gap: 6px; }
+.design-card .dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+.design-all { display: inline-block; margin-top: 18px; color: var(--brand); font-weight: 600; font-size: 14px; text-decoration: none; }
+.design-all:hover { color: var(--brand-hover); }
 </style>
 </head>
 <body>
@@ -774,6 +788,42 @@ footer a:hover { color: var(--ink); }
   </div>
 </section>
 
+<section class="section" id="design-md">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="eyebrow" data-i18n="dm-eyebrow">DESIGN.md 设计系统库</div>
+      <h2 class="section-title" data-i18n="dm-title">73 个真实品牌的设计系统</h2>
+      <p class="section-desc" data-i18n="dm-desc">把任意 DESIGN.md 丢进项目根目录，AI 编码代理即可生成视觉一致的 UI</p>
+    </div>
+
+    <a class="design-hero reveal" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">
+      <div>
+        <div class="eyebrow">VoltAgent / awesome-design-md</div>
+        <h3>Awesome DESIGN.md</h3>
+        <p>A curated collection of DESIGN.md files analyzed from popular brand design systems. Copy one in and let your AI agent build a matching UI. 101.6k&#9733; on GitHub.</p>
+      </div>
+      <div class="stars">&#9733; 101.6k</div>
+    </a>
+
+    <div class="design-grid">
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md" target="_blank" rel="noopener"><span class="name">Linear</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/stripe/DESIGN.md" target="_blank" rel="noopener"><span class="name">Stripe</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/vercel/DESIGN.md" target="_blank" rel="noopener"><span class="name">Vercel</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/notion/DESIGN.md" target="_blank" rel="noopener"><span class="name">Notion</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/apple/DESIGN.md" target="_blank" rel="noopener"><span class="name">Apple</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/figma/DESIGN.md" target="_blank" rel="noopener"><span class="name">Figma</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/tesla/DESIGN.md" target="_blank" rel="noopener"><span class="name">Tesla</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/shopify/DESIGN.md" target="_blank" rel="noopener"><span class="name">Shopify</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/spotify/DESIGN.md" target="_blank" rel="noopener"><span class="name">Spotify</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/airbnb/DESIGN.md" target="_blank" rel="noopener"><span class="name">Airbnb</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/bmw/DESIGN.md" target="_blank" rel="noopener"><span class="name">BMW</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+      <a class="design-card reveal" href="https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/supabase/DESIGN.md" target="_blank" rel="noopener"><span class="name">Supabase</span><span class="tag"><span class="dot"></span>DESIGN.md</span></a>
+    </div>
+
+    <a class="design-all" href="https://github.com/VoltAgent/awesome-design-md/tree/main/design-md" target="_blank" rel="noopener" data-i18n="dm-all">查看全部 73 个 DESIGN.md &#8594;</a>
+  </div>
+</section>
+
 <section class="cta" id="cta">
   <div class="container">
     <h2 data-i18n="cta-title">准备好提升效率了吗？</h2>
@@ -853,6 +903,10 @@ const i18n = {
     'cta-title': '准备好提升效率了吗？',
     'cta-sub': '全部工具为独立工作者设计。从获客到创作，从求职到开发。',
     'cta-btn': '开始使用 →',
+    'dm-eyebrow': 'DESIGN.md 设计系统库',
+    'dm-title': '73 个真实品牌的设计系统',
+    'dm-desc': '把任意 DESIGN.md 丢进项目根目录，AI 编码代理即可生成视觉一致的 UI',
+    'dm-all': '查看全部 73 个 DESIGN.md →',
     'desc-uiux': '定设计系统：调色板、字体、间距与组件规范',
     'desc-impeccable': '打磨高级感：排版、间距与微交互的极致抛光',
     'desc-reactbits': '130+ 动效组件库：文本 / 背景 / 交互动画',
@@ -931,8 +985,12 @@ const i18n = {
     'desc-uiux': 'Design system: palette, type, spacing & component specs',
     'desc-impeccable': 'Polish: obsessive refinement of typography, spacing, micro-interactions',
     'desc-reactbits': '130+ animated components: text, backgrounds & interactions',
-    'desc-karpathy': 'Code guidelines: think, simplify, surgical, goal-driven'
+    'desc-karpathy': 'Code guidelines: think, simplify, surgical, goal-driven',
     'desc-github': 'Automate repos, issues & PRs via GitHub API',
+    'dm-eyebrow': 'DESIGN.md Design System Library',
+    'dm-title': '73 Real Brand Design Systems',
+    'dm-desc': 'Drop any DESIGN.md into your project root and your AI coding agent generates a visually consistent UI',
+    'dm-all': 'View all 73 DESIGN.md files →',
     'desc-codereview': 'AI code review: catch risks, smells & improvements',
     'desc-code': 'General coding assistant from prototype to production',
     'desc-testrunner': 'Run, debug tests & analyze coverage',
