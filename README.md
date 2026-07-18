@@ -49,10 +49,9 @@ python -m http.server 8000
 ```
 product-hub/
 ├── index.html        # 产品展示主页
-├── launcher.html     # 启动器页面
-├── index.html        # 主页
-├── logo.png          # 品牌 Logo
-└── hero-image.png    # 首图
+├── gen_skills.py     # Skills 生成脚本
+├── gen_designmd.py   # Design.md 生成脚本
+└── skills/           # Skills 目录
 ```
 
 ## 部署
